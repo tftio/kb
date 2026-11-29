@@ -3096,7 +3096,7 @@ dependencies = [
 
 [[package]]
 name = "tftio-kb"
-version = "8.0.1"
+version = "8.0.2"
 dependencies = [
  "async-trait",
  "bytes",

@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.0.2](https://github.com/tftio/kb/compare/v8.0.1...v8.0.2) - 2026-11-29
+
+### Other
+
+- *(deps)* update cargo dependencies (non-major) ([#9](https://github.com/tftio/kb/pull/9))
+
 ## [8.0.1](https://github.com/tftio/kb/compare/v8.0.0...v8.0.1) - 2026-11-24
 
 ### Fixed
