@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.0.3](https://github.com/tftio/kb/compare/v8.0.2...v8.0.3) - 2026-11-30
+
+### Fixed
+
+- restore baseline CI checks ([#22](https://github.com/tftio/kb/pull/22))
+
 ## [8.0.2](https://github.com/tftio/kb/compare/v8.0.1...v8.0.2) - 2026-11-29
 
 ### Other
