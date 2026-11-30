@@ -7,7 +7,7 @@ on:
 
 jobs:
   ci:
-    uses: tftio/gh-actions/.github/workflows/rust-ci.yml@v2.1.0
+    uses: tftio/gh-actions/.github/workflows/rust-ci.yml@v2.5.1
     with:
       # 813 tests under cargo-llvm-cov write a .profraw each; with an
       # instrumented target directory and a restored cargo cache that exceeds
