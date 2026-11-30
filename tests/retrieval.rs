@@ -357,7 +357,7 @@ fn a_failing_signal_is_reported_and_the_others_still_answer() -> TestResult {
         broken.error.is_some(),
         "a failure must be recorded, not swallowed"
     );
-    assert!(broken.candidates.is_empty());
+    assert_eq!(broken.candidates, [] as [std::string::String; 0]);
     Ok(())
 }
 

@@ -546,7 +546,7 @@ mod tests {
             parse_allowed_hosts(" kb.example , kb.example:8722 ,, "),
             vec!["kb.example".to_owned(), "kb.example:8722".to_owned()]
         );
-        assert!(parse_allowed_hosts("").is_empty());
+        assert_eq!(parse_allowed_hosts(""), [] as [std::string::String; 0]);
     }
 
     /// The refusal names the variable to set, since a server that will not

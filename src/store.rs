@@ -471,22 +471,16 @@ impl BlobStore for GitBlobStore {
     }
 
     fn read_ref(&self, name: &RefName) -> Result<BlobHash, StoreError> {
-        let reference =
-            self.repo
-                .find_reference(qualified(name).as_str())
-                .map_err(|e| match e {
-                    gix::reference::find::existing::Error::NotFound { .. } => {
-                        StoreError::RefNotFound {
-                            name: name.0.clone(),
-                        }
-                    }
-                    other @ gix::reference::find::existing::Error::Find(_) => {
-                        StoreError::RefFailed {
-                            name: name.0.clone(),
-                            reason: other.to_string(),
-                        }
-                    }
-                })?;
+        let reference = self
+            .repo
+            .try_find_reference(qualified(name).as_str())
+            .map_err(|error| StoreError::RefFailed {
+                name: name.0.clone(),
+                reason: error.to_string(),
+            })?
+            .ok_or_else(|| StoreError::RefNotFound {
+                name: name.0.clone(),
+            })?;
         reference
             .target()
             .try_id()
@@ -637,6 +631,40 @@ mod tests {
         assert_eq!(hash.to_string(), hash.as_str());
         assert_eq!(hash.to_string().len(), 40, "a full hex object id");
         assert_eq!(name.to_string(), "nodes/n1");
+    }
+
+    #[test]
+    fn a_store_parent_that_is_a_file_names_the_blocking_path() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let parent = dir.path().join("not-a-directory");
+        std::fs::write(&parent, b"a file sits here").expect("write");
+
+        let err = GitBlobStore::open_or_init(&parent.join("store"))
+            .expect_err("a file cannot hold the store directory");
+
+        assert!(
+            matches!(&err, StoreError::Open { path, reason }
+                if path == &parent.display().to_string() && !reason.is_empty()),
+            "error was: {err}"
+        );
+    }
+
+    #[test]
+    fn a_blob_write_failure_reports_the_input_length_and_reason() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let store = GitBlobStore::open_or_init(dir.path()).expect("store");
+        let objects = dir.path().join("objects");
+        std::fs::remove_dir_all(&objects).expect("remove the temporary object directory");
+        std::fs::write(&objects, b"blocked").expect("block the temporary object directory");
+
+        let err = store
+            .put(b"content")
+            .expect_err("objects is not a directory");
+
+        assert!(
+            matches!(&err, StoreError::Write { len: 7, reason } if !reason.is_empty()),
+            "error was: {err}"
+        );
     }
 
     /// A name that points at another name is not a record. kb never writes

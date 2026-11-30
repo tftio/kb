@@ -419,7 +419,10 @@ fn column_filter_works_only_under_match() -> TestResult {
     let (_dir, db) = temp_db("column")?;
     seed(&db)?;
 
-    assert!(ids(&db, &["search", "title:Alpha"])?.is_empty());
+    assert_eq!(
+        ids(&db, &["search", "title:Alpha"])?,
+        [] as [std::string::String; 0]
+    );
     assert_eq!(ids(&db, &["search", "--match", "title:Alpha"])?, vec!["a"]);
     assert_eq!(
         ids(&db, &["search", "--match", "body:ownership"])?,

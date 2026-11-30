@@ -415,7 +415,7 @@ fn embedding_disabled_writes_nothing_and_says_nothing() -> TestResult {
             run.stderr
         );
     }
-    assert!(embedding_rows(&db, "a")?.is_empty());
+    assert_eq!(embedding_rows(&db, "a")?, [] as [(i64, i64); 0]);
     Ok(())
 }
 
@@ -481,6 +481,6 @@ fn a_wholly_unconfigured_environment_stays_silent() -> TestResult {
         "nor suggest a remedy for a choice: {:?}",
         run.stderr
     );
-    assert!(embedding_rows(&db, "s1")?.is_empty());
+    assert_eq!(embedding_rows(&db, "s1")?, [] as [(i64, i64); 0]);
     Ok(())
 }

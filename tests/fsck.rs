@@ -173,7 +173,7 @@ fn a_record_no_longer_stored_is_named_orphaned_and_forgotten() -> TestResult {
     assert_eq!(done.dropped, 1);
     let ids: BTreeSet<String> = index.records_in("kb")?.into_iter().collect();
     assert!(!ids.contains("gamma"), "{ids:?}");
-    assert!(index.passages("gamma")?.is_empty());
+    assert_eq!(index.passages("gamma")?, [] as [kb::index::PassageRow; 0]);
     assert!(surveyed(&store, &index)?.is_clean());
     Ok(())
 }

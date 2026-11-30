@@ -417,6 +417,9 @@ fn a_document_with_no_headings_is_one_passage() -> TestResult {
 fn an_empty_document_has_no_passages() -> TestResult {
     let stream = normalize(ArtifactKind::Note, b"")?;
 
-    assert!(passages(ArtifactKind::Note, &stream).is_empty());
+    assert_eq!(
+        passages(ArtifactKind::Note, &stream),
+        [] as [kb::record::Passage; 0]
+    );
     Ok(())
 }

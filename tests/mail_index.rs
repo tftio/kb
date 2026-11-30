@@ -205,7 +205,10 @@ fn a_lone_message_produces_no_thread_record() -> TestResult {
 
     let index = indexed(&dir)?;
 
-    assert!(index.records_of_kind("mail-thread")?.is_empty());
+    assert_eq!(
+        index.records_of_kind("mail-thread")?,
+        [] as [std::string::String; 0]
+    );
     Ok(())
 }
 
@@ -387,7 +390,7 @@ fn a_corpus_yields_its_passages_in_record_and_stream_order() -> TestResult {
     let mut sorted = ordering.clone();
     sorted.sort();
     assert_eq!(ordering, sorted, "passages came back unordered");
-    assert!(index.passages_in("kb")?.is_empty());
+    assert_eq!(index.passages_in("kb")?, [] as [kb::index::PassageRow; 0]);
     Ok(())
 }
 

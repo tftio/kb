@@ -472,7 +472,7 @@ mod tests {
         // A space inside a "tag" segment must terminate tag detection.
         let (t, tags) = split_title_and_tags("Title :has space:");
         assert_eq!(t, "Title :has space:");
-        assert!(tags.is_empty());
+        assert_eq!(tags, [] as [tftio_org::ast::Tag; 0]);
     }
 
     #[test]

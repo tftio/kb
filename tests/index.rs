@@ -238,7 +238,10 @@ fn truncation_empties_the_full_text_index_too() -> TestResult {
 
     index.truncate()?;
 
-    assert!(index.search_text("Background")?.is_empty());
+    assert_eq!(
+        index.search_text("Background")?,
+        [] as [std::string::String; 0]
+    );
     Ok(())
 }
 
@@ -563,7 +566,10 @@ fn embedded_spans_report_what_has_a_vector() -> TestResult {
     store_a_note(&store, "n1")?;
     let index = Index::open_for_rebuild(&dir.path().join("index.db"))?;
     rebuild(&store, &index, &Scope::All)?;
-    assert!(index.embedded_spans("n1", "a-model")?.is_empty());
+    assert_eq!(
+        index.embedded_spans("n1", "a-model")?,
+        [] as [(i64, i64); 0]
+    );
 
     let first = index
         .passages("n1")?
