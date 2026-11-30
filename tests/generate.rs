@@ -173,9 +173,15 @@ fn generating_for_a_subset_leaves_the_rest_untouched() -> TestResult {
 
     assert_eq!(report.generated, 1);
     assert_eq!(generator.count(), 1);
-    assert!(index.generated_for("n1")?.is_empty());
+    assert_eq!(
+        index.generated_for("n1")?,
+        [] as [kb::index::GeneratedArtifact; 0]
+    );
     assert_eq!(index.generated_for("n2")?.len(), 1);
-    assert!(index.generated_for("n3")?.is_empty());
+    assert_eq!(
+        index.generated_for("n3")?,
+        [] as [kb::index::GeneratedArtifact; 0]
+    );
     Ok(())
 }
 
@@ -275,7 +281,10 @@ fn an_empty_completion_is_refused() -> TestResult {
     );
 
     assert!(outcome.is_err());
-    assert!(index.generated_for("n1")?.is_empty());
+    assert_eq!(
+        index.generated_for("n1")?,
+        [] as [kb::index::GeneratedArtifact; 0]
+    );
     Ok(())
 }
 

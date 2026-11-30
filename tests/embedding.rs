@@ -24,7 +24,7 @@ fn codec_round_trip() -> TestResult {
 #[test]
 fn codec_encode_of_empty_is_empty() -> TestResult {
     let v: Vec<f32> = vec![];
-    assert!(encode_embedding(&v).is_empty());
+    assert_eq!(encode_embedding(&v), [] as [u8; 0]);
     assert_eq!(decode_embedding(&encode_embedding(&v))?, v);
     Ok(())
 }

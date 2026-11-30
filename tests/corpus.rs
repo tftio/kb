@@ -270,7 +270,7 @@ fn an_empty_corpus_enumerates_to_one_empty_page() -> TestResult {
 
     let page = corpus.enumerate(None, 10)?;
 
-    assert!(page.ids.is_empty());
+    assert_eq!(page.ids, [] as [kb::record::SourceRef; 0]);
     assert!(
         page.next.is_none(),
         "an empty walk must not ask to be resumed"

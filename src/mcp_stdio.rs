@@ -96,14 +96,14 @@ impl<S: ToolSurface + Send + Sync + 'static> ServerHandler for McpServer<S> {
             .with_instructions(INSTRUCTIONS)
     }
 
-    async fn list_tools(
+    fn list_tools(
         &self,
         _request: Option<PaginatedRequestParams>,
         _context: RequestContext<RoleServer>,
-    ) -> Result<ListToolsResult, McpError> {
-        Ok(ListToolsResult::with_all_items(
+    ) -> impl std::future::Future<Output = Result<ListToolsResult, McpError>> + Send {
+        std::future::ready(Ok(ListToolsResult::with_all_items(
             self.surface.specs().iter().map(as_tool).collect(),
-        ))
+        )))
     }
 
     async fn call_tool(

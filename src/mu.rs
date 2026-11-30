@@ -209,7 +209,7 @@ mod tests {
         let found = MuIndex::at("/nonexistent")
             .message_ids("   ", 10)
             .unwrap_or_else(|e| panic!("an empty query should not reach mu: {e}"));
-        assert!(found.is_empty());
+        assert_eq!(found, [] as [std::string::String; 0]);
     }
 
     #[test]

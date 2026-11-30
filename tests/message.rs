@@ -263,8 +263,8 @@ fn every_emitted_header_is_reachable_by_name() {
     // Read from every message, emitted by none: thread assembly consumes
     // them, and in the passage they are identifier tokens crowding out the
     // words a question is asked in.
-    assert!(!message.in_reply_to.is_empty());
-    assert!(!message.references.is_empty());
+    assert_ne!(message.in_reply_to, "");
+    assert_ne!(message.references, [] as [std::string::String; 0]);
     assert!(!rendered.contains("in-reply-to:"), "rendered: {rendered}");
     assert!(!rendered.contains("references:"), "rendered: {rendered}");
 }

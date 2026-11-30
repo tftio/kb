@@ -165,6 +165,6 @@ fn an_empty_store_enumerates_to_nothing() -> TestResult {
     let dir = tempfile::tempdir()?;
     let store = GitBlobStore::open_or_init(dir.path())?;
 
-    assert!(store.list_refs("")?.is_empty());
+    assert_eq!(store.list_refs("")?, [] as [kb::store::RefName; 0]);
     Ok(())
 }

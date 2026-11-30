@@ -219,7 +219,10 @@ fn an_empty_completion_is_a_failure_not_an_artifact() -> TestResult {
 
     assert!(!ok, "an empty completion was accepted: {stderr}");
     let index = kb::index::Index::open(&home.join(".local/share/kb/index.db"))?;
-    assert!(index.generated_for("n1")?.is_empty());
+    assert_eq!(
+        index.generated_for("n1")?,
+        [] as [kb::index::GeneratedArtifact; 0]
+    );
     Ok(())
 }
 

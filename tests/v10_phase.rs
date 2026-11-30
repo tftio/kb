@@ -37,7 +37,7 @@ fn parser_panic_free_pipe_returns_ok() -> TestResult {
 fn parser_panic_free_pipe_handles_empty_string_too() -> TestResult {
     // The bounds-check also rules out empty strings reaching the slice.
     let got = parse_document("")?;
-    assert!(got.blocks.is_empty());
+    assert_eq!(got.blocks, [] as [tftio_org::ast::Block; 0]);
     Ok(())
 }
 

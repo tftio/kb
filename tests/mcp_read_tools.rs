@@ -422,7 +422,7 @@ fn prompt_tools_list_show_and_render_the_builtin_template() -> TestResult {
         .tools
         .call("prompt_render", &json!({ "name": "cold-start-audit" }))
     {
-        ToolOutcome::Text(rendered) => assert!(!rendered.is_empty()),
+        ToolOutcome::Text(rendered) => assert_ne!(rendered, ""),
         ToolOutcome::Failed(reason) => return Err(reason.into()),
     }
     Ok(())

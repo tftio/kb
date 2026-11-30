@@ -1505,7 +1505,10 @@ mod field_tests {
     fn an_unclosed_bracket_is_not_a_link() {
         let stream = NormalizedStream::from_bytes(b"kb-stream/1\nsee [[unterminated\n".to_vec());
 
-        assert!(authored_links(&stream).is_empty());
+        assert_eq!(
+            authored_links(&stream),
+            [] as [crate::record::AuthoredLink; 0]
+        );
     }
 
     #[test]

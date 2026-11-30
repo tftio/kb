@@ -440,7 +440,7 @@ fn the_override_does_not_widen_the_folder_scope() -> TestResult {
 
     let selection = Selection::compute(&corpus, &kb::mail::BulkRule::default(), &ground_truth);
 
-    assert!(selection.selected.is_empty());
+    assert_eq!(selection.selected, [] as [std::string::String; 0]);
     assert_eq!(
         selection.out_of_scope,
         vec!["<spam@example.invalid>".to_owned()],
@@ -588,7 +588,10 @@ fn an_unchanged_message_is_not_reported_as_drift() -> TestResult {
         },
     )]);
 
-    assert!(kb::maildir::verify(&corpus, &expectations).is_empty());
+    assert_eq!(
+        kb::maildir::verify(&corpus, &expectations),
+        [] as [kb::maildir::Drift; 0]
+    );
     Ok(())
 }
 

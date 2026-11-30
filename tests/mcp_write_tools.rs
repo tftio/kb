@@ -143,7 +143,7 @@ fn put_without_an_embedder_succeeds_and_reports_nothing_embedded() -> TestResult
     let put = text(tools.call("put", &json!({ "id": "n1", "document": "* One\n\ntext\n" })))?;
     assert_eq!(status(&put, &["embedding", "status"]), Some("disabled"));
     assert!(fixture.index()?.record("n1").is_ok());
-    assert!(spans(&fixture, "n1")?.is_empty());
+    assert_eq!(spans(&fixture, "n1")?, [] as [(i64, i64); 0]);
     Ok(())
 }
 
@@ -162,7 +162,7 @@ fn put_embeds_the_record_it_wrote() -> TestResult {
         Some("embedded")
     );
     assert!(first.get("embedded").and_then(Value::as_u64) >= Some(1));
-    assert!(!spans(&fixture, "n1")?.is_empty());
+    assert_ne!(spans(&fixture, "n1")?, [] as [(i64, i64); 0]);
     Ok(())
 }
 
@@ -185,7 +185,7 @@ fn an_unreachable_endpoint_leaves_the_put_stored_and_says_why() -> TestResult {
         fixture.index()?.record("n1").is_ok(),
         "the write was undone"
     );
-    assert!(spans(&fixture, "n1")?.is_empty());
+    assert_eq!(spans(&fixture, "n1")?, [] as [(i64, i64); 0]);
     Ok(())
 }
 
@@ -211,7 +211,7 @@ fn update_replaces_the_body_and_keeps_kind_source_and_provenance() -> TestResult
     assert!(tags_of(&fixture, "cap")?.contains(&"fresh-tag".to_owned()));
     let shown = text_of(tools.call("get", &json!({ "id": "cap" })))?;
     assert!(shown.contains("rewritten"));
-    assert!(!spans(&fixture, "cap")?.is_empty());
+    assert_ne!(spans(&fixture, "cap")?, [] as [(i64, i64); 0]);
     Ok(())
 }
 
@@ -309,7 +309,7 @@ fn tags_add_keeps_provenance_and_leaves_vectors_under_the_new_stream_hash() -> T
     assert_eq!(row.source, "session:abc-123");
     assert_eq!(row.harness.as_deref(), Some("claude-code"));
     let passages = index.passages("cap")?;
-    assert!(!passages.is_empty());
+    assert_ne!(passages, [] as [kb::index::PassageRow; 0]);
     for passage in passages {
         assert_eq!(passage.stream_hash, new_hash);
         assert!(
@@ -365,7 +365,7 @@ fn tags_rm_removes_the_tag_and_embeds_again() -> TestResult {
     let index = fixture.index()?;
     let hash = index.stream_hash_of("n")?.ok_or("no hash")?;
     assert!(index.passages("n")?.iter().all(|p| p.stream_hash == hash));
-    assert!(!spans(&fixture, "n")?.is_empty());
+    assert_ne!(spans(&fixture, "n")?, [] as [(i64, i64); 0]);
     Ok(())
 }
 

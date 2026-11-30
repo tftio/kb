@@ -512,13 +512,8 @@ pub fn decode_embedding(bytes: &[u8]) -> Result<Vec<f32>, DecodeEmbeddingError> 
     }
     let n = bytes.len() / 4;
     let mut out = Vec::with_capacity(n);
-    for chunk in bytes.chunks_exact(4) {
-        // `chunks_exact(4)` yields slices of exactly 4 bytes, so the
-        // conversion always succeeds; the `Ok` guard avoids indexing or
-        // an `expect` while preserving behavior.
-        if let Ok(arr) = <[u8; 4]>::try_from(chunk) {
-            out.push(f32::from_le_bytes(arr));
-        }
+    for chunk in bytes.as_chunks::<4>().0 {
+        out.push(f32::from_le_bytes(*chunk));
     }
     Ok(out)
 }

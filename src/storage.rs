@@ -1406,9 +1406,9 @@ mod tests {
     #[test]
     fn rrf_empty_lists_yields_empty() {
         let out = reciprocal_rank_fusion(60, &[]);
-        assert!(out.is_empty());
+        assert_eq!(out, [] as [tftio_org::ast::NodeId; 0]);
         let out = reciprocal_rank_fusion(60, &[Vec::<NodeId>::new(), Vec::<NodeId>::new()]);
-        assert!(out.is_empty());
+        assert_eq!(out, [] as [tftio_org::ast::NodeId; 0]);
     }
 
     #[test]

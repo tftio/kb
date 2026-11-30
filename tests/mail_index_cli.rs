@@ -585,7 +585,7 @@ fn reindex_skips_mail_when_no_maildir_is_configured() -> TestResult {
         "stdout: {stdout}"
     );
     let opened = kb::index::Index::open(&index)?;
-    assert!(opened.records_in("mail")?.is_empty());
+    assert_eq!(opened.records_in("mail")?, [] as [std::string::String; 0]);
     Ok(())
 }
 

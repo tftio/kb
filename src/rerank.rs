@@ -410,7 +410,7 @@ mod tests {
         let scored = client
             .score("anything", &[])
             .unwrap_or_else(|e| panic!("an empty pass should succeed: {e}"));
-        assert!(scored.is_empty());
+        assert_eq!(scored, [] as [f32; 0]);
     }
 
     #[test]
