@@ -54,4 +54,4 @@ include = ["python/", "Cargo.toml", "README.md", "LICENSE", "pyproject.toml"]
 # pytest is present for pyrefly as well as for the test run: pyrefly type-checks
 # the test suite, which imports it.
 [dependency-groups]
-dev = ["pyrefly==1.5.0", "pytest==9.2.0"]
+dev = ["pyrefly==1.5.2", "pytest==9.2.0"]
