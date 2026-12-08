@@ -1,17 +1,17 @@
 [tools]
 rust = { version = "1.100.1", profile = "minimal", components = ["clippy", "rustfmt", "rust-src", "rust-analyzer", "llvm-tools"] }
-prek = "0.5.12"
+prek = "0.6.1"
 cocogitto = "7.0.0"
 taplo = "0.10.0"
-shellcheck = "0.11.0"
-typos = "1.52.2"
+shellcheck = "0.12.0"
+typos = "1.53.0"
 ruff = "0.17.6"
 # uv drives the Python side of this crate: check:locks, check:python-types
 # and check:python-test all shell out to it. It was undeclared until
 # 2026-09-08 because the retired CI image happened to carry it; on a
 # GitHub-hosted runner the gate failed with "uv: not found". Same reasoning
 # as the pandoc entry below.
-uv = "0.13.10"
+uv = "0.13.13"
 # pandoc backs `--markdown` import and the markdown module tests, which skip
 # without it. Declared here so CI, which runs `mise install`, has it too.
 pandoc = "3.14"
@@ -24,8 +24,8 @@ pandoc = "3.14"
 "cargo:cargo-nextest" = "0.9.152"
 "cargo:cargo-machete" = "0.10.1"
 "cargo:cargo-audit" = "0.23.0"
-"cargo:cargo-deny" = "0.22.2"
-"cargo:cargo-llvm-cov" = "0.9.2"
+"cargo:cargo-deny" = "0.22.3"
+"cargo:cargo-llvm-cov" = "0.9.4"
 "cargo:cargo-mutants" = "27.1.0"
 
 [settings]
