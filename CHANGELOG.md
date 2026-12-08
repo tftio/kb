@@ -1,5 +1,11 @@
 # Changelog
 
+## [8.0.4](https://github.com/tftio/kb/compare/v8.0.3...v8.0.4) - 2026-12-08
+
+### Other
+
+- update Cargo.lock dependencies
+
 ## [8.0.3](https://github.com/tftio/kb/compare/v8.0.2...v8.0.3) - 2026-11-30
 
 ### Fixed
