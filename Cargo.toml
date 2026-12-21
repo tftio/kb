@@ -76,7 +76,7 @@ async-trait = "0.1.92"
 bytes = "1.12.2"
 chrono = { version = "0.4.45", default-features = false, features = ["serde", "clock"] }
 clap = { version = "4.6.10", features = ["derive", "env"] }
-dirs = "6"
+dirs = "7.0.0"
 # Only the object database and reference store are wanted: kb uses git as a
 # content-addressed blob store, not as a working-tree VCS. `sha1` is the object
 # hash and is the one feature gix cannot build without; `basic`/`extras`/
