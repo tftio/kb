@@ -1,27 +1,27 @@
 [tools]
-rust = { version = "1.100.1", profile = "minimal", components = ["clippy", "rustfmt", "rust-src", "rust-analyzer", "llvm-tools"] }
-prek = "0.6.1"
+rust = { version = "1.101.0", profile = "minimal", components = ["clippy", "rustfmt", "rust-src", "rust-analyzer", "llvm-tools"] }
+prek = "0.6.2"
 cocogitto = "7.0.0"
 taplo = "0.10.0"
 shellcheck = "0.12.0"
 typos = "1.53.0"
-ruff = "0.17.6"
+ruff = "0.17.8"
 # uv drives the Python side of this crate: check:locks, check:python-types
 # and check:python-test all shell out to it. It was undeclared until
 # 2026-09-08 because the retired CI image happened to carry it; on a
 # GitHub-hosted runner the gate failed with "uv: not found". Same reasoning
 # as the pandoc entry below.
-uv = "0.13.13"
+uv = "0.14.0"
 # pandoc backs `--markdown` import and the markdown module tests, which skip
 # without it. Declared here so CI, which runs `mise install`, has it too.
-pandoc = "3.14"
+pandoc = "3.15"
 # Rust dev tools are declared here rather than pinned inside task bodies: only a
 # `[tools]` declaration is visible to `mise upgrade --bump` and recorded in
 # `mise.lock`. A version embedded in a task's shell string is invisible to both,
 # and duplicating one across tasks lets the copies drift. The cargo backend
 # records a version and backend but no checksum or provenance, unlike the aqua
 # entries above.
-"cargo:cargo-nextest" = "0.9.152"
+"cargo:cargo-nextest" = "0.9.154"
 "cargo:cargo-machete" = "0.10.1"
 "cargo:cargo-audit" = "0.23.0"
 "cargo:cargo-deny" = "0.22.3"
