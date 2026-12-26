@@ -72,9 +72,9 @@ name = "kb-mcp"
 path = "src/bin/kb-mcp.rs"
 
 [dependencies]
-async-trait = "0.1.92"
+async-trait = "0.1.95"
 bytes = "1.12.2"
-chrono = { version = "0.4.45", default-features = false, features = ["serde", "clock"] }
+chrono = { version = "0.4.46", default-features = false, features = ["serde", "clock"] }
 clap = { version = "4.6.10", features = ["derive", "env"] }
 dirs = "6"
 # Only the object database and reference store are wanted: kb uses git as a
@@ -83,25 +83,25 @@ dirs = "6"
 # `comfort` would pull in blob-diff, revision walking and the index, none of
 # which a blob store touches.
 gix = { version = "0.91.0", default-features = false, features = ["sha1"] }
-http = "1.5.0"
+http = "1.6.0"
 http-body-util = "0.1.5"
-hyper = { version = "1.13.0", features = ["http1", "server"] }
-hyper-util = { version = "0.1.21", features = ["server", "tokio"] }
+hyper = { version = "1.13.1", features = ["http1", "server"] }
+hyper-util = { version = "0.1.22", features = ["server", "tokio"] }
 mail-parser = "0.11.9"
 minijinja = { version = "2.24.0", default-features = false, features = ["builtins", "serde"] }
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "query", "rustls"] }
-rmcp = { version = "3.12.0", features = ["server", "transport-io", "transport-streamable-http-server"] }
-rusqlite = { version = "0.43", features = ["bundled", "load_extension"] }
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
-sha2 = "0.11.2"
+rmcp = { version = "3.17.0", features = ["server", "transport-io", "transport-streamable-http-server"] }
+rusqlite = { version = "0.44.0", features = ["bundled", "load_extension"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.3"
 tftio-lib = "0.4.3"
 tftio-org = "0.1.2"
-thiserror = "2.0.21"
-tokio = { version = "1.54.1", features = ["macros", "net", "rt", "signal", "time"] }
+thiserror = "2.0.24"
+tokio = { version = "1.55.0", features = ["macros", "net", "rt", "signal", "time"] }
 tower-service = "0.3.3"
-tracing = "0.1.44"
-uuid = { version = "1.29.3", features = ["v4"] }
+tracing = "0.1.45"
+uuid = { version = "1.30.0", features = ["v4"] }
 
 [dev-dependencies]
 mockito = "1.7.2"
